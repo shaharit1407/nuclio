@@ -26,6 +26,10 @@ limitations under the License.
             }
         },
         mode: 'production',
+
+        isNuclioOpenSource: function () {
+            return this.nuclio.isOpenSource;
+        },
         isDemoMode: function () {
             return defaultConfig.mode === 'demo';
         },
