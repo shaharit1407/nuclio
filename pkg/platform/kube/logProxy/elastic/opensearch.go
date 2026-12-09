@@ -102,6 +102,7 @@ func (o *OpenSearchLogProxy) GetFunctionReplicas(ctx context.Context, options *l
 	}
 
 	searchRequest := &opensearchapi.SearchReq{
+                Indices: []string{o.index},
 		Body: &buf,
 	}
 
@@ -221,6 +222,7 @@ func (o *OpenSearchLogProxy) getSearchRequestFromQuery(query map[string]interfac
 	}
 
 	return &opensearchapi.SearchReq{
+                Indices: []string{o.index},
 		Body: &buf,
 	}, nil
 }
